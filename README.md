@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="ASCII/PLAYER logo" width="96" height="96" />
+  <img src="assets/logo.svg" alt="ASCII/PLAYER logo" width="156" height="156" />
 </p>
 
 <h1 align="center">ASCII/PLAYER</h1>
