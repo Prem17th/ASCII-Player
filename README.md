@@ -38,18 +38,28 @@
 
 ## Demonstration
 
-![ASCII/PLAYER Demo](assets/demo.gif)
+### Live Playback Demo
 
-Watch the high-res video: [assets/demo.mp4](assets/demo.mp4)
+<img src="assets/demo.gif" alt="ASCII/PLAYER live playback demo" width="100%" />
+
+Real-time ASCII video playback synced with audio, fullscreen auto-hiding controls, and the beat-reactive bottom equalizer bar.
+
+<br />
+
+---
 
 ### Now Playing & ASCII Engine
 
-![Now Playing view with ASCII engine popover](assets/screenshot-player.png)
+<img src="assets/screenshot-player.png" alt="Now Playing view with ASCII engine popover" width="100%" />
 
-Real-time ASCII rendering with the floating **ASCII engine** popover (`Detailed`, `Symbolic`, `Classic`, `Blocks`, `Half-Block`, `Braille`), color palettes, resolution presets, FPS caps, and beat-reactive bottom bar.
+Switch live between `Detailed`, `Symbolic`, `Classic`, `Blocks`, `Half-Block`, and `Braille` modes with color palettes, resolution presets, FPS caps, and a live equalizer.
+
+<br />
+
+---
 
 ### Music Library
 
-![Music Library view](assets/screenshot-library.png)
+<img src="assets/screenshot-library.png" alt="Music Library view" width="100%" />
 
-Windows Media Player–style library shell with live search, local folder scanning, sorting/genre filtering, static monochrome ASCII background, and persistent playback controls.
+Windows Media Player–style library with live search, local folder scanning, sorting/genre filtering, static monochrome ASCII background, and persistent playback controls.
