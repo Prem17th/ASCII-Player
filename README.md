@@ -38,8 +38,18 @@
 
 ## Demonstration
 
-| Now Playing & ASCII Engine | Music Library |
-| :---: | :---: |
-| ![Now Playing view with ASCII engine popover](assets/screenshot-player.png) | ![Music Library view](assets/screenshot-library.png) |
+![ASCII/PLAYER Demo](assets/demo.gif)
 
-Watch the demo clip: [assets/demo.mp4](assets/demo.mp4)
+Watch the high-res video: [assets/demo.mp4](assets/demo.mp4)
+
+### Now Playing & ASCII Engine
+
+![Now Playing view with ASCII engine popover](assets/screenshot-player.png)
+
+Real-time ASCII rendering with the floating **ASCII engine** popover (`Detailed`, `Symbolic`, `Classic`, `Blocks`, `Half-Block`, `Braille`), color palettes, resolution presets, FPS caps, and beat-reactive bottom bar.
+
+### Music Library
+
+![Music Library view](assets/screenshot-library.png)
+
+Windows Media Player–style library shell with live search, local folder scanning, sorting/genre filtering, static monochrome ASCII background, and persistent playback controls.

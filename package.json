@@ -22,10 +22,14 @@
       "package.json"
     ],
     "win": {
+      "icon": "build/icon.ico",
       "target": [
         "nsis",
         "portable"
       ]
+    },
+    "nsis": {
+      "installerIcon": "build/icon.ico"
     }
   },
   "dependencies": {
