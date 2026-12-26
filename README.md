@@ -42,7 +42,35 @@
 
 <img src="assets/demo.gif" alt="ASCII/PLAYER live playback demo" width="100%" />
 
-Real-time ASCII video playback synced with audio, fullscreen auto-hiding controls, and the beat-reactive bottom equalizer bar.
+**ASCII/PLAYER** decodes local video and audio natively, samples each frame or embedded album banner on an offscreen canvas, and converts the pixels into colored ASCII art in real time—all while keeping audio playback locked to the native HTML5 `<video>` master clock and driving a beat-reactive equalizer across the bottom playback bar.
+
+```mermaid
+flowchart TD
+  Src["Local Media Source (Folder / File)"] --> Main["Electron Main Process (electron/main.cjs)"]
+  Main -->|"media:// HTTP Range Streaming"| Bridge["IPC Bridge (electron/preload.cjs)"]
+  Main -->|"music-metadata + Sidecar Cover Extraction"| Bridge
+  Main -->|"JSON Persistence (userData)"| Bridge
+  Bridge --> App["React Renderer (src/App.tsx)"]
+
+  App --> VidSrc["HTML5 video / Cover Image"]
+  VidSrc --> Sampler["Offscreen Canvas Pixel Sampling"]
+  Sampler --> Engine["src/ascii.ts Engine (Luminance, Palette, Bayer Dithering, Sharp Edges)"]
+  Engine --> OutCanvas["Main canvas (Real-Time ASCII Output)"]
+
+  App --> WebAudio["Web Audio API AnalyserNode (FFT Spectrum)"]
+  WebAudio --> Bins["Logarithmic Bin Mapping + Play/Pause Gravity Decay"]
+  Bins --> Bars["Bottom Bar Bars Visualizer"]
+
+  OS["Windows Media Session + Global Media Keys + Touchpad (ctrl + wheel)"] --> App
+```
+
+#### Pipeline Explanation
+
+1. **Ingestion & Streaming:** Files are picked via drag-and-drop, file input, or Electron's native folder scanner (`dialog.showOpenDialog`). Electron registers a custom `media://` protocol supporting HTTP `Range` (`206 Partial Content`) requests so scrubbing and seeking large videos stay instantaneous.
+2. **Metadata & Cover Art:** During recursive folder scans, `music-metadata` extracts track tags (`title`, `artist`, `album`, `year`, `genre`, `duration`) and embedded cover art as base64 data URLs (with automatic sidecar image fallback). The library index, playlists, recently played list, and settings persist in `userData`.
+3. **ASCII Frame Rendering:** The hidden `<video>` element serves as the master clock. Each frame (or music cover image) is drawn to a reusable offscreen sampler canvas, adjusted for brightness/contrast/saturation, optionally edge-enhanced with central-difference gradients and 4×4 Bayer dithering, and painted onto the main `<canvas>` with zero DOM text overhead.
+4. **Audio Beat Analysis:** Audio routes through a Web Audio `AnalyserNode` (`fftSize: 256`). Active audible frequency bins are mapped logarithmically across 100% of the bottom bar width with smooth attack while playing and gentle gravity decay to zero when paused.
+5. **Playback & Fullscreen UX:** Windows Media Session metadata, global media keys (`MediaPlayPause`, `MediaNextTrack`, `MediaPreviousTrack`, `MediaStop`), and `Ctrl + wheel` pinch-to-zoom density control integrate directly into playback. In maximized/fullscreen mode, the top title bar and bottom controls auto-hide and reveal cleanly on hover or mouse activity.
 
 <br />
 
@@ -52,7 +80,10 @@ Real-time ASCII video playback synced with audio, fullscreen auto-hiding control
 
 <img src="assets/screenshot-player.png" alt="Now Playing view with ASCII engine popover" width="100%" />
 
-Switch live between `Detailed`, `Symbolic`, `Classic`, `Blocks`, `Half-Block`, and `Braille` modes with color palettes, resolution presets, FPS caps, and a live equalizer.
+- **Render Modes:** Switch live without interrupting playback between `Detailed (70)`, `Symbolic`, `Classic`, `Blocks`, `Half-Block`, and `Braille`.
+- **Color Palettes:** `TrueColor` (original RGB with gentle dark-scene gamma lift), `Mono`, `CRT Green`, and `Amber`.
+- **Performance Controls:** Resolution presets (`Low` 120 cols → `Med` 200 → `High` 320 → `Ultra` 480 → `Auto` uncapped), strict Frame Rate Cap (`24`, `30`, `60`, `Auto` with GPU detection, `Max`), Cell Size (`4–24px`), Brightness, Contrast, Saturation, Sharp Edges, and subtle CSS Glow.
+- **Music Mode:** Renders embedded album art or sidecar banners directly through the ASCII engine on a pure, distraction-free viewport with a top-left `←` back arrow to return to your library.
 
 <br />
 
@@ -62,4 +93,6 @@ Switch live between `Detailed`, `Symbolic`, `Classic`, `Blocks`, `Half-Block`, a
 
 <img src="assets/screenshot-library.png" alt="Music Library view" width="100%" />
 
-Windows Media Player–style library with live search, local folder scanning, sorting/genre filtering, static monochrome ASCII background, and persistent playback controls.
+- **Windows Media Player–Style Shell:** Navigate cleanly between `Home` (deduplicated Recently Played), `Music library` (`Songs`, `Albums`, `Artists`, `Shuffle and play`, `Sort`, `Genre`), `Video library`, `Play queue`, `Playlists`, and `Settings`.
+- **Visual Design:** High-contrast obsidian black (`#09090B`) and warm alabaster cream (`#F4F1EA`) palette layered over a static monochrome ASCII background texture (zero runtime CPU/GPU overhead), hidden native scrollbars, and a seamless borderless sidebar.
+- **Library Persistence:** Native folder picker (`dialog.showOpenDialog`), recursive scanning across broad audio/video formats, embedded cover extraction, and instant live search filtering.
