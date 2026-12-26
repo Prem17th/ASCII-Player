@@ -5,7 +5,7 @@
 <h1 align="center">ASCII/PLAYER</h1>
 
 <p align="center">
-  A Windows Media Player–style desktop player that renders videos and music cover art as real-time ASCII art with beat-reactive audio bars.
+  <strong>ASCII/PLAYER</strong> is a modern, minimalist Windows desktop media player inspired by Windows Media Player—reimagined entirely in real-time ASCII art. Point it at your local music and video folders to watch movies, clips, and embedded album covers transform live into crisp ASCII visuals, backed by a beat-reactive bottom audio equalizer and smooth native playback controls. Designed in an obsidian black and warm alabaster aesthetic, it stays fast, offline, and distraction-free with full-screen auto-hiding controls, playlists, a play queue, and native Windows media key & trackpad gesture support.
 </p>
 
 ---
